@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinnacle Home Loans — Expert Mortgage Brokers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #0f2044;
+      --navy-md: #1a3363;
+      --navy-lt: #e8eef8;
+      --green:   #1a7a4a;
+      --green-lt:#e8f5ee;
+      --green-md:#23a062;
+      --gold:    #c9a84c;
+      --warm:    #faf8f4;
+      --white:   #ffffff;
+      --charcoal:#1c2533;
+      --mid:     #4a5568;
+      --muted:   #8896aa;
+      --border:  #e2e8f0;
+      --serif:   'Lora', Georgia, serif;
+      --sans:    'Plus Jakarta Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--white); color: var(--charcoal); line-height: 1.65; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; background: rgba(15,32,68,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-emblem { width: 38px; height: 38px; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+    .nav-emblem svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+    .nav-name { font-family: var(--serif); font-size: 1.1rem; color: white; letter-spacing: 0.02em; }
+    .nav-name small { display: block; font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 500; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.65); letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--green); color: white; padding: 10px 22px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--green-md); }
+
+    /* HERO */
+    .hero { margin-top: 70px; min-height: calc(100vh - 70px); display: grid; grid-template-columns: 1fr 1fr; }
+    .hero-left { background: var(--navy); padding: 80px 5vw 80px 5vw; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .hero-left::before { content:''; position: absolute; top: -120px; right: -120px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(26,122,74,0.12), transparent 70%); pointer-events: none; }
+    .hero-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .hero-tag::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+    .hero-h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 500; color: white; line-height: 1.12; margin-bottom: 22px; }
+    .hero-h1 em { font-style: italic; color: #a8c8f8; }
+    .hero-p { font-size: 0.95rem; color: rgba(255,255,255,0.62); max-width: 440px; line-height: 1.85; margin-bottom: 40px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-green { background: var(--green); color: white; padding: 14px 30px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-green:hover { background: var(--green-md); transform: translateY(-1px); }
+    .btn-ghost-gold { border: 1.5px solid rgba(201,168,76,0.5); color: var(--gold); padding: 13px 30px; border-radius: 8px; font-size: 0.84rem; font-weight: 500; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-ghost-gold:hover { border-color: var(--gold); color: #e2c97e; }
+    .hero-trust { display: flex; gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+    .hero-trust-item strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--gold); line-height: 1; }
+    .hero-trust-item span { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; display: block; }
+    .hero-right { background: var(--warm); position: relative; display: flex; align-items: center; justify-content: center; padding: 48px 5vw; }
+    .hero-calc { background: white; border-radius: 16px; padding: 36px 32px; box-shadow: 0 8px 40px rgba(15,32,68,0.12); width: 100%; max-width: 400px; }
+    .calc-h { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); margin-bottom: 6px; }
+    .calc-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 24px; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+    .calc-field input, .calc-field select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--sans); font-size: 0.9rem; color: var(--charcoal); background: #fafafa; outline: none; transition: border-color 0.2s; }
+    .calc-field input:focus, .calc-field select:focus { border-color: var(--navy-md); background: white; }
+    .calc-result { background: var(--navy); border-radius: 10px; padding: 20px 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .calc-result-label { font-size: 0.72rem; color: rgba(255,255,255,0.55); letter-spacing: 0.06em; }
+    .calc-result-val { font-family: var(--serif); font-size: 1.8rem; color: white; font-weight: 500; }
+    .calc-result-period { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+    .calc-disclaimer { font-size: 0.65rem; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+    .btn-calc { width: 100%; background: var(--green); color: white; padding: 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; border: none; cursor: pointer; margin-top: 16px; font-family: var(--sans); transition: background 0.2s; }
+    .btn-calc:hover { background: var(--green-md); }
+
+    /* SECTIONS */
+    section { padding: 96px 5vw; }
+    .sec-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+    .sec-h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 2.8rem); color: var(--charcoal); line-height: 1.2; margin-bottom: 14px; }
+    .sec-h2 em { font-style: italic; color: var(--navy); }
+    .sec-sub { font-size: 0.92rem; color: var(--mid); max-width: 520px; line-height: 1.85; }
+    .sec-header { margin-bottom: 56px; }
+
+    /* WHY */
+    .why { background: var(--warm); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .why-card { background: white; padding: 36px 30px; border-radius: 14px; border-top: 3px solid var(--green); transition: transform 0.3s, box-shadow 0.3s; }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,32,68,0.1); }
+    .why-icon { width: 48px; height: 48px; background: var(--green-lt); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .why-icon svg { width: 24px; height: 24px; stroke: var(--green); fill: none; stroke-width: 1.8; }
+    .why-card h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--charcoal); margin-bottom: 10px; }
+    .why-card p { font-size: 0.83rem; color: var(--mid); line-height: 1.8; }
+
+    /* LOAN TYPES */
+    .loans { background: white; }
+    .loans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border); }
+    .loan-card { background: white; padding: 40px 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+    .loan-card:hover { background: var(--navy-lt); }
+    .loan-card::before { content:''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--green); transform: scaleY(0); transition: transform 0.3s; }
+    .loan-card:hover::before { transform: scaleY(1); }
+    .loan-num { font-family: var(--serif); font-size: 0.72rem; color: var(--green); font-weight: 600; letter-spacing: 0.16em; margin-bottom: 14px; display: block; }
+    .loan-card h3 { font-family: var(--serif); font-size: 1.25rem; color: var(--charcoal); margin-bottom: 10px; }
+    .loan-card p { font-size: 0.83rem; color: var(--mid); line-height: 1.8; }
+    .loan-tag { display: inline-block; margin-top: 14px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); background: var(--green-lt); padding: 4px 10px; border-radius: 4px; }
+
+    /* PROCESS */
+    .process { background: var(--navy); padding: 96px 5vw; }
+    .process .sec-label { color: var(--gold); }
+    .process .sec-h2 { color: white; }
+    .process .sec-h2 em { color: #a8c8f8; }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; }
+    .process-step { padding: 36px 28px; border-right: 1px solid rgba(255,255,255,0.06); position: relative; }
+    .process-step:last-child { border-right: none; }
+    .step-arrow { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.15); font-size: 1.2rem; z-index: 1; }
+    .process-step:last-child .step-arrow { display: none; }
+    .step-n { font-family: var(--serif); font-size: 2.4rem; font-style: italic; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 16px; }
+    .process-step h4 { font-family: var(--serif); font-size: 1.05rem; color: white; margin-bottom: 8px; }
+    .process-step p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+    /* LENDERS */
+    .lenders { background: var(--warm); padding: 72px 5vw; }
+    .lenders-inner { max-width: 1100px; margin: 0 auto; }
+    .lenders-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .lender-pill { background: white; border: 1px solid var(--border); color: var(--mid); padding: 10px 20px; border-radius: 8px; font-size: 0.82rem; font-weight: 500; transition: border-color 0.2s, color 0.2s; }
+    .lender-pill:hover { border-color: var(--navy-md); color: var(--navy); }
+
+    /* TESTIMONIALS */
+    .testimonials { background: white; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .test-card { background: var(--warm); padding: 32px 28px; border-radius: 14px; border-left: 3px solid var(--gold); }
+    .test-stars { color: var(--gold); font-size: 0.88rem; margin-bottom: 14px; }
+    .test-card blockquote { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--charcoal); line-height: 1.72; margin-bottom: 20px; }
+    .test-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .test-av { width: 36px; height: 36px; border-radius: 50%; background: var(--navy-lt); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+    .test-name { font-size: 0.82rem; font-weight: 600; color: var(--charcoal); }
+    .test-role { font-size: 0.7rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-band { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-md) 100%); padding: 96px 5vw; text-align: center; }
+    .cta-band h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: white; margin-bottom: 16px; }
+    .cta-band h2 em { font-style: italic; color: #a8c8f8; }
+    .cta-band p { font-size: 0.92rem; color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto 40px; line-height: 1.85; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white-navy { background: white; color: var(--navy); padding: 14px 32px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; transition: background 0.2s; display: inline-block; }
+    .btn-white-navy:hover { background: var(--navy-lt); }
+    .btn-ghost-white { border: 1.5px solid rgba(255,255,255,0.3); color: white; padding: 13px 32px; border-radius: 8px; font-size: 0.84rem; font-weight: 500; transition: border-color 0.2s; display: inline-block; }
+    .btn-ghost-white:hover { border-color: white; }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); padding: 64px 5vw 32px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 28px; }
+    .footer-brand { font-family: var(--serif); font-size: 1.2rem; color: white; margin-bottom: 12px; }
+    .footer-desc { font-size: 0.8rem; color: rgba(255,255,255,0.38); line-height: 1.8; max-width: 240px; }
+    .footer-col h5 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 0.8rem; color: rgba(255,255,255,0.42); transition: color 0.2s; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; font-size: 0.7rem; color: rgba(255,255,255,0.2); flex-wrap: wrap; gap: 10px; }
+    .footer-disclaimer { font-size: 0.65rem; color: rgba(255,255,255,0.18); max-width: 600px; line-height: 1.6; margin-top: 16px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* NOVA CHATBOT */
+    #nova-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9000; font-family: var(--sans); }
+    #nova-launcher { width: 60px; height: 60px; background: var(--green); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(26,122,74,0.45); transition: transform 0.25s, box-shadow 0.25s; position: relative; }
+    #nova-launcher:hover { transform: scale(1.07); box-shadow: 0 8px 32px rgba(26,122,74,0.55); }
+    #nova-launcher .ic-chat { transition: opacity 0.2s; }
+    #nova-launcher .ic-close { position: absolute; opacity: 0; transition: opacity 0.2s; }
+    #nova-widget.open #nova-launcher .ic-chat { opacity: 0; }
+    #nova-widget.open #nova-launcher .ic-close { opacity: 1; }
+    .nova-badge { position: absolute; top: -3px; right: -3px; width: 18px; height: 18px; background: var(--gold); border-radius: 50%; border: 2px solid white; font-size: 10px; font-weight: 700; color: var(--charcoal); display: flex; align-items: center; justify-content: center; }
+    #nova-widget.open .nova-badge { display: none; }
+    #nova-box { position: absolute; bottom: 74px; right: 0; width: 375px; background: white; border-radius: 16px; box-shadow: 0 12px 48px rgba(0,0,0,0.16); display: none; flex-direction: column; max-height: 580px; border: 1px solid var(--border); animation: novaIn 0.25s ease; overflow: hidden; }
+    #nova-widget.open #nova-box { display: flex; }
+    @keyframes novaIn { from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);} }
+    #nova-head { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-md) 100%); padding: 16px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; border-bottom: 2px solid var(--gold); }
+    .nova-av { width: 40px; height: 40px; background: rgba(201,168,76,0.15); border: 1.5px solid rgba(201,168,76,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 17px; color: var(--gold); font-weight: 600; flex-shrink: 0; }
+    .nova-head-name { font-size: 13.5px; font-weight: 600; color: white; }
+    .nova-head-sub { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .nova-head-sub::before { content:''; width:6px; height:6px; background:#4ade80; border-radius:50%; flex-shrink:0; }
+    .nova-disclaimer { font-size: 9px; color: rgba(255,255,255,0.28); margin-top: 2px; letter-spacing: 0.04em; }
+    #nova-msgs { flex: 1; overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    #nova-msgs::-webkit-scrollbar { width: 4px; }
+    #nova-msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .nv-bub { max-width: 86%; padding: 11px 14px; font-size: 13px; line-height: 1.6; border-radius: 14px; animation: nvIn 0.2s ease; }
+    @keyframes nvIn { from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);} }
+    .nv-bub.bot { background: white; color: var(--charcoal); align-self: flex-start; border: 1px solid var(--border); border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .nv-bub.user { background: var(--navy); color: white; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 500; }
+    .nv-btns { display: flex; flex-wrap: wrap; gap: 7px; align-self: flex-start; animation: nvIn 0.2s ease; max-width: 100%; }
+    .nv-btn { background: white; border: 1.5px solid var(--green); color: var(--green); padding: 7px 13px; font-size: 12px; font-weight: 500; border-radius: 20px; cursor: pointer; font-family: var(--sans); transition: all 0.18s; }
+    .nv-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+    .nv-typing { display: flex; gap: 4px; align-items: center; padding: 12px 14px; background: white; border: 1px solid var(--border); border-radius: 14px 14px 14px 4px; align-self: flex-start; box-shadow: 0 1px 4px rgba(0,0,0,0.05); animation: nvIn 0.2s ease; }
+    .nv-typing span { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: nvDot 1.1s infinite; }
+    .nv-typing span:nth-child(2) { animation-delay: 0.17s; }
+    .nv-typing span:nth-child(3) { animation-delay: 0.34s; }
+    @keyframes nvDot { 0%,60%,100%{opacity:0.3;transform:scale(0.8);}30%{opacity:1;transform:scale(1.1);} }
+    #nova-foot { padding: 12px 13px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; background: white; flex-shrink: 0; }
+    #nova-input { flex: 1; border: 1.5px solid var(--border); border-radius: 22px; padding: 9px 14px; font-family: var(--sans); font-size: 13px; color: var(--charcoal); outline: none; background: #f8fafc; transition: border-color 0.2s; }
+    #nova-input:focus { border-color: var(--navy-md); background: white; }
+    #nova-input::placeholder { color: var(--muted); }
+    #nova-send { width: 38px; height: 38px; background: var(--green); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.18s; }
+    #nova-send:hover { background: var(--green-md); }
+    .nova-powered { text-align: center; font-size: 9.5px; color: var(--muted); letter-spacing: 0.1em; padding: 6px 0 8px; background: white; text-transform: uppercase; flex-shrink: 0; }
+
+    @media (max-width: 1024px) { .nav-links { display: none; } .hero { grid-template-columns: 1fr; } .hero-right { padding: 48px 5vw; } .why-grid { grid-template-columns: 1fr 1fr; } .loans-grid { grid-template-columns: 1fr; } .process-steps { grid-template-columns: 1fr 1fr; } .test-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr 1fr; } #nova-box { width: 340px; right: -10px; } }
+    @media (max-width: 640px) { .why-grid { grid-template-columns: 1fr; } .process-steps { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr; } .hero-trust { gap: 20px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-emblem"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+    <div class="nav-name">Pinnacle Home Loans<small>Mortgage Brokers</small></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#loans">Loan Types</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started Free</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Licensed Mortgage Brokers &middot; Est. 2009</div>
+    <h1 class="hero-h1">The Right Home Loan<br>for <em>Your Life</em></h1>
+    <p class="hero-p">We compare over 60 lenders to find you the best rate and structure for your situation — whether you are buying your first home, refinancing, or investing. Expert advice, no cost to you.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-green">Get a Free Assessment</a>
+      <a href="#loans" class="btn-ghost-gold">Explore Loan Options</a>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-item"><strong>60+</strong><span>Lenders Compared</span></div>
+      <div class="hero-trust-item"><strong>$2.4B</strong><span>Loans Settled</span></div>
+      <div class="hero-trust-item"><strong>4,800+</strong><span>Clients Helped</span></div>
+      <div class="hero-trust-item"><strong>4.98★</strong><span>Google Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-calc">
+      <div class="calc-h">Repayment Calculator</div>
+      <div class="calc-sub">Estimate your monthly repayments</div>
+      <div class="calc-field"><label>Loan Amount</label><input type="number" id="calcLoan" value="600000" /></div>
+      <div class="calc-field"><label>Interest Rate (% p.a.)</label><input type="number" id="calcRate" value="6.29" step="0.1" /></div>
+      <div class="calc-field"><label>Loan Term</label><select id="calcTerm"><option value="30">30 Years</option><option value="25">25 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select></div>
+      <div class="calc-result">
+        <div><div class="calc-result-label">Monthly Repayment</div><div class="calc-result-period">Principal &amp; Interest</div></div>
+        <div class="calc-result-val" id="calcOutput">$3,694</div>
+      </div>
+      <p class="calc-disclaimer">Estimate only. Actual repayments depend on your loan terms and lender. Speak with a broker for an accurate assessment.</p>
+      <button class="btn-calc" onclick="document.getElementById('nova-widget').classList.add('open'); if(document.getElementById('nova-msgs').children.length===0){setTimeout(novaInit,300);}">Chat with a Broker Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="sec-header reveal">
+    <div class="sec-label">Why Pinnacle</div>
+    <h2 class="sec-h2">We Work for <em>You</em>,<br>Not the Banks</h2>
+    <p class="sec-sub">As independent mortgage brokers, our only job is to find the best loan for your situation — not the most profitable one for a lender.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <h3>Free Service, No Surprises</h3>
+      <p>Our service is completely free to you. We are paid by the lender once your loan settles. No upfront fees, no hidden charges, and no obligation after your assessment.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v4H3z"/><path d="M3 11h18v4H3z"/><path d="M3 19h11"/></svg></div>
+      <h3>60+ Lenders in One Place</h3>
+      <p>We compare loans from over 60 banks, credit unions, and non-bank lenders including the big four, specialist lenders, and competitive online lenders not available on comparison sites.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h3>Expert Guidance, Start to Finish</h3>
+      <p>From pre-approval to settlement, your dedicated broker handles the paperwork, liaises with lenders and conveyancers, and keeps you updated every step of the way.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Fast Pre-Approval</h3>
+      <p>Most clients receive a pre-approval within 48 hours. We do the heavy lifting on your behalf — sourcing, comparing, and lodging your application with the most suitable lender.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <h3>First Home Buyer Specialists</h3>
+      <p>We specialise in helping first home buyers access grants, stamp duty concessions, and low deposit options including the First Home Guarantee with only 5% deposit required.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+      <h3>Award-Winning Service</h3>
+      <p>Voted Top 100 Mortgage Broker in Australia three years running. 4.98-star Google rating from over 1,200 reviews. Our clients consistently return and refer family and friends.</p>
+    </div>
+  </div>
+</section>
+
+<section class="loans" id="loans">
+  <div class="sec-header reveal">
+    <div class="sec-label">Loan Solutions</div>
+    <h2 class="sec-h2">Every Loan Type,<br><em>One Expert Team</em></h2>
+    <p class="sec-sub">Whether you are buying, building, refinancing, or investing, we have the right solution and the lender relationships to make it happen.</p>
+  </div>
+  <div class="loans-grid">
+    <div class="loan-card reveal"><span class="loan-num">01</span><h3>First Home Buyer Loans</h3><p>Access the First Home Guarantee with only 5% deposit, no lenders mortgage insurance. First Home Owner Grant up to $30,000 in eligible states. Stamp duty concessions. We guide you through every grant and scheme available to maximise your position.</p><span class="loan-tag">5% Deposit Available</span></div>
+    <div class="loan-card reveal"><span class="loan-num">02</span><h3>Refinancing</h3><p>Reduce your rate, access equity, consolidate debt, or restructure your loan. On average our refinancing clients save $412 per month by switching lenders. We compare your existing deal against the full market and only recommend switching when the numbers stack up.</p><span class="loan-tag">Save From Day One</span></div>
+    <div class="loan-card reveal"><span class="loan-num">03</span><h3>Investment Property Loans</h3><p>Interest-only options, split loans, offset accounts, and depreciation strategies. We work with your accountant to structure your investment loan for maximum tax efficiency and cash flow. Access loans specifically designed for property investors.</p><span class="loan-tag">Tax Effective Structures</span></div>
+    <div class="loan-card reveal"><span class="loan-num">04</span><h3>Construction Loans</h3><p>Progressive drawdown loans that release funds as your build progresses — so you only pay interest on the amount drawn. We coordinate with your builder and lender to ensure smooth progress payments throughout your construction.</p><span class="loan-tag">Progressive Drawdown</span></div>
+    <div class="loan-card reveal"><span class="loan-num">05</span><h3>Self-Employed Loans</h3><p>Low-doc and alt-doc loan options for business owners, contractors, and the self-employed. We know which lenders are most flexible with self-employed income assessment and how to present your application for the best outcome.</p><span class="loan-tag">Low-Doc Options</span></div>
+    <div class="loan-card reveal"><span class="loan-num">06</span><h3>Debt Consolidation</h3><p>Roll credit card debt, car loans, and personal loans into your home loan at a significantly lower rate. Reduce your total monthly repayments and simplify your finances to one payment. We model the savings and risks clearly before recommending this strategy.</p><span class="loan-tag">Simplify Your Finances</span></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="sec-header reveal">
+    <div class="sec-label">The Process</div>
+    <h2 class="sec-h2">How We Get You<br><em>Approved</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal"><div class="step-n">01</div><h4>Free Consultation</h4><p>We review your situation, goals, income, and borrowing capacity. No cost, no obligation, no credit check at this stage.</p><div class="step-arrow">&#8250;</div></div>
+    <div class="process-step reveal"><div class="step-n">02</div><h4>Loan Comparison</h4><p>We search 60+ lenders and present the top options with a full rate, fee, and feature comparison — not just the rate.</p><div class="step-arrow">&#8250;</div></div>
+    <div class="process-step reveal"><div class="step-n">03</div><h4>Application Lodged</h4><p>We handle all the paperwork, chase the lender, and keep you informed throughout the assessment and approval process.</p><div class="step-arrow">&#8250;</div></div>
+    <div class="process-step reveal"><div class="step-n">04</div><h4>Settlement &amp; Beyond</h4><p>We attend to everything through settlement and stay in touch for annual reviews to ensure your rate remains competitive.</p></div>
+  </div>
+</section>
+
+<section class="lenders">
+  <div class="lenders-inner">
+    <div class="sec-label">Our Lender Panel</div>
+    <h2 class="sec-h2" style="font-size:1.8rem;">60+ Lenders Competing<br>for <em>Your Business</em></h2>
+    <div class="lenders-grid">
+      <div class="lender-pill">Commonwealth Bank</div><div class="lender-pill">Westpac</div><div class="lender-pill">ANZ</div><div class="lender-pill">NAB</div><div class="lender-pill">Macquarie Bank</div><div class="lender-pill">ING</div><div class="lender-pill">Bendigo Bank</div><div class="lender-pill">Bank of Queensland</div><div class="lender-pill">Suncorp</div><div class="lender-pill">St George</div><div class="lender-pill">BankWest</div><div class="lender-pill">AMP</div><div class="lender-pill">Pepper Money</div><div class="lender-pill">Liberty Financial</div><div class="lender-pill">La Trobe Financial</div><div class="lender-pill">Resimac</div><div class="lender-pill">Firstmac</div><div class="lender-pill">ME Bank</div><div class="lender-pill">HSBC</div><div class="lender-pill">Citibank</div><div class="lender-pill">Teachers Mutual</div><div class="lender-pill">UniBank</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="sec-header reveal">
+    <div class="sec-label">Client Stories</div>
+    <h2 class="sec-h2">Real People,<br><em>Real Results</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"As first home buyers we had no idea where to start. Pinnacle walked us through every grant, found us a rate 0.8% below what our bank offered, and we were approved in 5 days. Absolutely life-changing service."</blockquote><div class="test-author"><div class="test-av">JA</div><div><div class="test-name">James &amp; Amy</div><div class="test-role">First Home Buyers, Melbourne</div></div></div></div>
+    <div class="test-card reveal"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"We refinanced a $780,000 loan and saved $487 per month. Our broker found us a rate we could not find ourselves and handled everything. Three months in and we have already saved over $1,400."</blockquote><div class="test-author"><div class="test-av">SK</div><div><div class="test-name">Sarah K.</div><div class="test-role">Refinancing Client, Sydney</div></div></div></div>
+    <div class="test-card reveal"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"Self-employed and thought I had no options. Pinnacle found a lender who assessed my income properly and approved my investment property purchase within a week. Their knowledge of low-doc lending is exceptional."</blockquote><div class="test-author"><div class="test-av">MC</div><div><div class="test-name">Michael C.</div><div class="test-role">Self-Employed Investor</div></div></div></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <h2>Ready to Find Your<br><em>Best Rate?</em></h2>
+  <p>Chat with our AI mortgage assistant right now for instant answers, a borrowing capacity estimate, or to book a free consultation with a broker.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-white-navy" onclick="event.preventDefault(); document.getElementById('nova-widget').classList.add('open'); if(document.getElementById('nova-msgs').children.length===0){setTimeout(novaInit,300);}">Chat with Us Now</a>
+    <a href="tel:1300123456" class="btn-ghost-white">Call 1300 123 456</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">Pinnacle Home Loans</div><p class="footer-desc">Licensed mortgage brokers. ASIC Credit Licence 123456. We compare 60+ lenders to find you the best loan for your situation.</p></div>
+    <div class="footer-col"><h5>Loan Types</h5><ul><li><a href="#">First Home Buyer</a></li><li><a href="#">Refinancing</a></li><li><a href="#">Investment Loans</a></li><li><a href="#">Construction</a></li><li><a href="#">Self-Employed</a></li></ul></div>
+    <div class="footer-col"><h5>Resources</h5><ul><li><a href="#">Borrowing Calculator</a></li><li><a href="#">Repayment Calculator</a></li><li><a href="#">First Home Grants</a></li><li><a href="#">Refinancing Guide</a></li><li><a href="#">Investor Guide</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">1300 123 456</a></li><li><a href="#">hello@pinnaclehomeloans.com.au</a></li><li><a href="#">Level 8, 100 Collins St, Melbourne</a></li><li><a href="#">Mon&ndash;Fri 8am&ndash;7pm</a></li><li><a href="#">Sat 9am&ndash;2pm</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>2026 Pinnacle Home Loans. ASIC Credit Licence 123456. Australian Credit Representative.</span></div>
+  <p class="footer-disclaimer">General advice only. This information does not constitute financial advice. You should consider your personal circumstances and seek independent financial advice before making any financial decisions. Credit approval is subject to lender assessment and does not constitute a commitment to lend.</p>
+</footer>
+
+<!-- NOVA CHATBOT WIDGET -->
+<div id="nova-widget">
+  <div id="nova-box">
+    <div id="nova-head">
+      <div class="nova-av">N</div>
+      <div style="flex:1">
+        <div class="nova-head-name">Nova &nbsp;&middot;&nbsp; Pinnacle Home Loans</div>
+        <div class="nova-head-sub">Online &mdash; Mortgage Assistant</div>
+        <div class="nova-disclaimer">General info only. Not financial advice.</div>
+      </div>
+    </div>
+    <div id="nova-msgs"></div>
+    <div id="nova-foot">
+      <input id="nova-input" type="text" placeholder="Ask about rates, borrowing power, grants..." autocomplete="off" />
+      <button id="nova-send" aria-label="Send">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <div class="nova-powered">Pinnacle Home Loans &nbsp;&middot;&nbsp; General Info Only</div>
+  </div>
+  <button id="nova-launcher" aria-label="Chat with Nova">
+    <svg class="ic-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div class="nova-badge">1</div>
+  </button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  NOVA — Pinnacle Home Loans Mortgage Assistant
+//  Deep reasoning: full conversation memory, borrowing capacity
+//  estimates, repayment calculations, loan type guidance,
+//  grant information, and consultation booking flow
+// ════════════════════════════════════════════════════════════
+
+var KB = {
+  loans: {
+    firsthome: {
+      name: "First Home Buyer Loan",
+      desc: "Helping first home buyers get into the market with as little as 5% deposit and no Lenders Mortgage Insurance through the First Home Guarantee scheme.",
+      detail: "The First Home Guarantee allows eligible first home buyers to purchase with only a 5% deposit, with the government guaranteeing 15% of the loan — meaning no Lenders Mortgage Insurance (LMI). This can save you $15,000 to $30,000 upfront. The scheme has 35,000 places per financial year. Eligibility includes being an Australian citizen or permanent resident, earning under $125,000 (singles) or $200,000 (couples), intending to live in the property, and not having previously owned property in Australia. Property price caps apply by state.",
+      grants: "The First Home Owner Grant (FHOG) provides up to $10,000 in most states and up to $30,000 for new builds in Queensland and Tasmania. Stamp duty concessions or exemptions are also available for first home buyers in all states on properties up to certain values. Speak with your broker to confirm what is available in your state.",
+      deposit: "You can purchase with as little as 5% deposit through the First Home Guarantee. Without the scheme, most lenders require 20% to avoid LMI, or 10 to 15% with LMI added to the loan.",
+      rate: "First home buyer rates are the same as standard owner-occupier rates. Currently the market average is around 6.09% to 6.89% for variable rates and 5.89% to 6.49% for 2-year fixed rates. Your broker will find the most competitive rate for your situation."
+    },
+    refinance: {
+      name: "Refinancing",
+      desc: "Refinancing to a lower rate, accessing equity, or restructuring your loan. On average clients save $412 per month after refinancing through Pinnacle.",
+      detail: "Refinancing means replacing your existing home loan with a new one — either with your current lender or a new one. The main reasons to refinance are: to get a lower interest rate, to access equity built in your property, to consolidate debt, or to change your loan structure. Even a 0.5% rate reduction on a $600,000 loan saves approximately $180 per month. Refinancing costs include discharge fees from your old lender ($150 to $350), a new lender application fee (often waived), and potentially government fees for title transfer ($200 to $500 depending on state).",
+      savings: "We compare your current loan against the full market. If we find a better deal that saves you money after all fees, we will recommend the switch. If your current lender is already competitive, we will tell you that too.",
+      timing: "Refinancing is worth considering if your fixed rate is expiring, if rates have dropped since you took your loan, if your property value has increased significantly, or if it has been more than 2 years since you last reviewed your rate. We recommend an annual review.",
+      equity: "If your property has increased in value, you may have significant equity you can access through refinancing. This can fund renovations, an investment property deposit, or other goals."
+    },
+    investment: {
+      name: "Investment Property Loan",
+      desc: "Property investment loans structured for maximum tax efficiency, cash flow, and long-term portfolio growth.",
+      detail: "Investment loans differ from owner-occupier loans in several ways: interest rates are typically 0.2 to 0.5% higher, interest-only repayments are available (so you pay only interest, not principal — useful for cash flow and tax deductions), and lenders assess your borrowing capacity differently using rental income projections. Key strategies include: interest-only periods of 1 to 5 years, offset accounts to reduce interest while maintaining cash access, split loans with one portion fixed and one variable, and using equity from your existing property as the deposit.",
+      tax: "Investment property interest is generally tax-deductible, as are property management fees, repairs, and depreciation. Negative gearing means if your costs exceed rental income, the loss is deductible against your other income. Always consult your accountant for tax advice specific to your situation.",
+      deposit: "Most lenders require a 20% deposit for investment loans to avoid LMI, though some accept 10% with LMI. Using equity from your existing home is a common way to fund an investment deposit without saving cash.",
+      serviceability: "Lenders assess investment loan serviceability based on your existing income, rental income projections (usually 75 to 80% of expected rent to account for vacancies), and all existing debts."
+    },
+    construction: {
+      name: "Construction Loan",
+      desc: "Progressive drawdown loans that release funds as your build progresses — you only pay interest on the amount drawn.",
+      detail: "A construction loan releases funds in stages aligned with your build progress: slab, frame, lock-up, fit-out, and completion. You only pay interest on the amount drawn at each stage, which keeps costs lower during the build. Once construction is complete, the loan converts to a standard principal and interest home loan. Key requirements include a fixed-price building contract, builder's insurance, and council-approved plans. Most construction loans last 12 months for the construction period.",
+      tips: "Ensure your builder is registered and insured, have a contingency of 10 to 15% above the build cost for variations, and confirm your contract is fixed-price to protect against cost overruns. A good mortgage broker will coordinate progress payment schedules with your lender."
+    },
+    selfemployed: {
+      name: "Self-Employed Loan",
+      desc: "Low-doc and alt-doc loan options for business owners and contractors who cannot provide standard payslips.",
+      detail: "Self-employed borrowers are assessed differently by different lenders. Full-doc lenders require 2 years of tax returns showing consistent income. Low-doc lenders allow income to be declared with supporting documents such as BAS statements, business bank statements, and an accountant's letter. Alt-doc lenders use 12 months of bank statements to assess cash flow. The right approach depends on your business structure, income history, and deposit size. Rates for low-doc loans are typically 0.5 to 1.5% higher than full-doc rates, reflecting the higher lender risk.",
+      tips: "To maximise your borrowing power as a self-employed borrower: have at least 2 years of financial statements prepared by a registered accountant, minimise personal tax deductions in the year before applying, have clean business and personal bank statements, and save at least a 20% deposit if possible to access the best rates."
+    },
+    debt: {
+      name: "Debt Consolidation",
+      desc: "Rolling credit cards, car loans, and personal loans into your home loan at a much lower rate to simplify repayments.",
+      detail: "Debt consolidation through refinancing combines all your debts into your home loan at the home loan interest rate — which is typically 8 to 12% lower than credit card rates and 4 to 6% lower than personal loan rates. This can dramatically reduce your monthly outgoings. However, extending short-term debt over a 30-year home loan term means you may pay more total interest even at a lower rate. Your broker will model both the short-term cash flow benefit and the long-term cost to help you make an informed decision.",
+      caution: "Debt consolidation works best when combined with a commitment to not accumulate new consumer debt. We always review the full picture before recommending this strategy."
+    }
+  },
+  rates: {
+    current: "Current market rates (indicative, June 2026): Variable owner-occupier from 5.89% to 6.89% p.a. Fixed rates (2-year): from 5.79% to 6.49% p.a. Investment variable: from 6.19% to 7.19% p.a. These rates change frequently — your broker will find the best available rate for your specific situation at the time of application.",
+    variable: "Variable rates move with the cash rate set by the Reserve Bank of Australia. When rates fall, your repayments reduce automatically. When rates rise, repayments increase. Variable rates usually offer more flexibility including unlimited extra repayments and offset accounts.",
+    fixed: "Fixed rates lock your repayment for a set period (1 to 5 years). Useful if you want certainty and protection against rate rises. Limitations include break costs if you pay the loan off early, and extra repayments are usually capped at $10,000 to $20,000 per year during the fixed period.",
+    split: "A split loan divides your loan into two portions — one fixed and one variable. This gives you certainty on part of your repayment while retaining flexibility on the rest. A popular strategy for borrowers who want the best of both options.",
+    comparison: "The comparison rate includes the interest rate plus most fees and charges, expressed as a single percentage. It allows you to compare loans on a like-for-like basis. Always compare the comparison rate, not just the headline rate."
+  },
+  grants: {
+    fhog: "The First Home Owner Grant is a one-off government payment for eligible first home buyers purchasing or building a new home. The grant amount varies by state: NSW $10,000, VIC $10,000 (regional only), QLD $30,000 (new builds), SA $15,000, WA $10,000, TAS $30,000. Eligibility conditions include being an Australian citizen or permanent resident, being at least 18 years old, not having previously received the grant, and the property being used as your principal place of residence.",
+    guarantee: "The First Home Guarantee (previously called the First Home Loan Deposit Scheme) allows eligible first home buyers to purchase with 5% deposit and no LMI, with the government guaranteeing 15% of the loan. Property price caps apply: Sydney $900,000, Melbourne and ACT $800,000, Brisbane $700,000, Adelaide and Perth $600,000, regional areas from $450,000 to $550,000.",
+    stampduty: "First home buyers receive stamp duty concessions or exemptions in all states. In Victoria, full exemption applies for first home buyers purchasing property valued up to $600,000, with a concession on properties up to $750,000. Similar schemes exist in all states with varying thresholds. Your broker will confirm what applies in your state."
+  },
+  borrowing: {
+    factors: "Lenders assess borrowing capacity based on: your gross income (salary, business income, rental income, Centrelink), your existing debts and monthly commitments, living expenses (using the HEM benchmark or your actual expenses, whichever is higher), the number of dependants, your deposit and savings history, credit score, and employment type and stability.",
+    rough: "A rough guide: most borrowers can borrow approximately 5 to 7 times their gross annual income, though this varies significantly based on your expenses, debts, and deposit size. A single person earning $80,000 per year with minimal debts and a good deposit might borrow around $480,000 to $560,000. A couple earning a combined $160,000 might borrow $800,000 to $950,000. These are estimates only — your broker will calculate your exact borrowing capacity.",
+    improve: "To maximise your borrowing capacity: reduce and close unused credit cards and buy-now-pay-later accounts, pay down other debts, save a larger deposit, avoid large purchases on credit before applying, maintain stable employment, and address any credit report issues at least 12 months before applying.",
+    creditScore: "Your credit score affects both your approval chances and the rate you are offered. Scores above 700 are generally considered good. Free credit reports are available at annualcreditreport.com.au. Common issues include missed payments, defaults, and multiple credit enquiries in a short period."
+  },
+  general: {
+    lmi: "Lenders Mortgage Insurance (LMI) is charged by most lenders when you borrow more than 80% of the property value. It protects the lender (not you) if you default. LMI can add $8,000 to $30,000 to your loan depending on the loan size and deposit. It can be avoided with a 20% deposit, by using the First Home Guarantee, or through certain professional packages for doctors, lawyers, and accountants.",
+    offset: "An offset account is a savings account linked to your home loan. The balance in the offset account reduces the loan balance on which interest is calculated. For example, if your loan is $500,000 and your offset account has $50,000, you only pay interest on $450,000. No tax is payable on offset savings (unlike savings account interest). Most variable rate loans offer offset accounts.",
+    preapproval: "Pre-approval (also called conditional approval or approval in principle) means a lender has assessed your application and is willing to lend up to a certain amount, subject to property valuation and final assessment. Pre-approval is valid for 3 months and gives you confidence to bid at auction or make offers. It does not guarantee final approval.",
+    process: "The home loan process from application to settlement typically takes 4 to 6 weeks for a purchase and 3 to 4 weeks for refinancing. Pre-approval can be obtained in 48 to 72 hours with Pinnacle. Your broker manages the entire process including application, document collection, credit assessment, valuation, formal approval, and settlement coordination.",
+    documents: "Documents typically needed for a home loan application: 2 recent payslips (or 2 years tax returns if self-employed), 3 months bank statements, 100 points of ID, 3 months statements for all debts and credit cards, proof of deposit and savings history, and if purchasing, a signed contract of sale.",
+    fees: "Home loan fees vary by lender. Common fees include: application or establishment fee ($0 to $600), annual or package fee ($0 to $400 per year), settlement or valuation fee ($0 to $600), and discharge fee when you pay out the loan ($150 to $350). Your broker will show you the full fee structure of any loan recommended."
+  }
+};
+
+var INTENTS = [
+  { name:"greeting",      kw:["hello","hi","hey","good morning","good afternoon","good evening","howdy","hiya"] },
+  { name:"thanks",        kw:["thank you","thanks","appreciate","that helps","helpful","perfect","wonderful","cheers"] },
+  { name:"firsthome",     kw:["first home","first house","first property","first time buyer","first time","fhog","fhb","first home owner","first home guarantee","new home buyer","new to property"] },
+  { name:"refinance",     kw:["refinanc","refi","switch lender","switch loan","better rate","lower rate","review my loan","current loan","existing loan","save on my mortgage","review my rate","my mortgage"] },
+  { name:"invest",        kw:["investment","invest","rental property","buy to let","second property","portfolio","landlord","rental income","interest only","negative gearing","positive cash flow","IP loan"] },
+  { name:"construct",     kw:["build","building","construction","new build","off the plan","knockdown rebuild","house and land","builder","progressive","drawdown"] },
+  { name:"selfemployed",  kw:["self employed","self-employed","business owner","own business","sole trader","contractor","low doc","low-doc","alt doc","ABN","company director","freelance","BAS"] },
+  { name:"debt",          kw:["consolidat","debt","credit card","personal loan","car loan","combine","merge","roll into","clear debt"] },
+  { name:"rates",         kw:["rate","rates","interest","percentage","how much is","current rate","variable","fixed","split","comparison rate","cash rate","RBA"] },
+  { name:"grants",        kw:["grant","grants","FHOG","stamp duty","concession","scheme","help","government","assistance","rebate","first home guarantee","5% deposit","LMI"] },
+  { name:"borrowing",     kw:["how much can i borrow","borrowing capacity","borrowing power","how much","maximum loan","qualify","borrow","eligible","serviceability","income","afford"] },
+  { name:"deposit",       kw:["deposit","how much deposit","save","savings","5%","10%","20%","LMI","lenders mortgage","avoid LMI","low deposit"] },
+  { name:"lmi",           kw:["LMI","lenders mortgage insurance","mortgage insurance","avoid LMI","20%","80%","less than 20"] },
+  { name:"offset",        kw:["offset","offset account","redraw","extra repayment","pay extra","pay off faster","save interest"] },
+  { name:"preapproval",   kw:["pre-approval","preapproval","conditional approval","approval in principle","pre approved","can i get approved","will i be approved","auction","bidding"] },
+  { name:"process",       kw:["process","how does it work","how long","timeline","steps","what happens","how do i","where do i start","what do i need","next step"] },
+  { name:"documents",     kw:["document","documents","paperwork","what do i need","payslip","bank statement","ID","proof","income","evidence"] },
+  { name:"creditScore",   kw:["credit score","credit rating","credit check","credit history","credit report","bad credit","default","judgement","credit file"] },
+  { name:"fees",          kw:["fee","fees","cost","charge","discharge","establishment","annual fee","hidden","upfront cost","total cost"] },
+  { name:"consult",       kw:["consult","consultation","appointment","book","schedule","speak to","talk to","meet","speak with a broker","broker","advice","call"] },
+  { name:"lenders",       kw:["lender","lenders","which bank","which lender","banks","credit union","non bank","big four","CBA","westpac","ANZ","NAB","macquarie"] },
+  { name:"location",      kw:["where","location","address","office","find you","collins","melbourne","online","phone"] },
+  { name:"hours",         kw:["hours","open","when","time","saturday","weekend","availability","contact"] }
+];
+
+var convHistory = [];
+var lastIntent = null;
+var lastLoan = null;
+var bookingData = {};
+var stage = "idle";
+
+var widget  = document.getElementById("nova-widget");
+var launcher = document.getElementById("nova-launcher");
+var msgs    = document.getElementById("nova-msgs");
+var input   = document.getElementById("nova-input");
+var sendBtn = document.getElementById("nova-send");
+
+launcher.addEventListener("click", function() {
+  widget.classList.toggle("open");
+  if (widget.classList.contains("open") && msgs.children.length === 0) {
+    setTimeout(novaInit, 350);
+  }
+});
+
+sendBtn.addEventListener("click", doSend);
+input.addEventListener("keydown", function(e) { if (e.key === "Enter") doSend(); });
+
+function doSend() {
+  var txt = input.value.trim();
+  if (!txt) return;
+  input.value = "";
+  msgs.querySelectorAll(".nv-btns").forEach(function(b){ b.remove(); });
+  addBub(txt, "user");
+  convHistory.push({ role:"user", text: txt });
+  process(txt);
+}
+
+function addBub(html, who) {
+  var b = document.createElement("div");
+  b.className = "nv-bub " + who;
+  b.innerHTML = html;
+  msgs.appendChild(b);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addBtns(labels) {
+  var wrap = document.createElement("div");
+  wrap.className = "nv-btns";
+  labels.forEach(function(lbl) {
+    var b = document.createElement("button");
+    b.className = "nv-btn";
+    b.textContent = lbl;
+    b.addEventListener("click", function() {
+      wrap.remove();
+      addBub(lbl, "user");
+      convHistory.push({ role:"user", text: lbl });
+      process(lbl);
+    });
+    wrap.appendChild(b);
+  });
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function typing(cb, ms) {
+  var t = document.createElement("div");
+  t.className = "nv-typing";
+  t.innerHTML = "<span></span><span></span><span></span>";
+  msgs.appendChild(t);
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(function(){ t.remove(); cb(); }, ms || 820);
+}
+
+function nova(html, btns, ms) {
+  typing(function() {
+    addBub(html, "bot");
+    convHistory.push({ role:"bot", text: html });
+    if (btns && btns.length) addBtns(btns);
+  }, ms || 820);
+}
+
+// Live repayment calculator on hero
+function calcRepayment() {
+  var loan = parseFloat(document.getElementById("calcLoan").value) || 600000;
+  var rate = parseFloat(document.getElementById("calcRate").value) || 6.29;
+  var years = parseInt(document.getElementById("calcTerm").value) || 30;
+  var r = rate / 100 / 12;
+  var n = years * 12;
+  var payment = loan * r / (1 - Math.pow(1 + r, -n));
+  document.getElementById("calcOutput").textContent = "$" + Math.round(payment).toLocaleString();
+}
+["calcLoan","calcRate","calcTerm"].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("input", calcRepayment);
+});
+
+function calcMonthly(loan, ratePA, years) {
+  var r = ratePA / 100 / 12;
+  var n = years * 12;
+  return Math.round(loan * r / (1 - Math.pow(1 + r, -n)));
+}
+
+var mainMenu = ["First Home Buyer", "Refinancing", "Investment Loan", "Check My Borrowing Power", "Current Rates", "Book a Free Consultation"];
+
+function novaInit() {
+  stage = "idle";
+  nova(
+    "Hello! I am <strong>Nova</strong>, the mortgage assistant for Pinnacle Home Loans. I can help you understand your loan options, estimate your borrowing power, explain grants and schemes, or book a free consultation with one of our brokers.<br><br>Please note I provide general information only, not financial advice. What can I help you with today?",
+    mainMenu, 650
+  );
+}
+
+window.novaInit = novaInit;
+
+function detectIntent(text) {
+  var t = text.toLowerCase();
+  var best = null, bestScore = 0;
+  INTENTS.forEach(function(intent) {
+    var score = 0;
+    intent.kw.forEach(function(kw){ if (t.includes(kw.toLowerCase())) score++; });
+    if (score > bestScore) { bestScore = score; best = intent.name; }
+  });
+  return bestScore > 0 ? best : null;
+}
+
+function wantsDetail(text) {
+  return /detail|more|tell me|explain|elaborate|expand|everything|fully|how does|what is|break it down/.test(text.toLowerCase());
+}
+
+function extractAmount(text) {
+  var match = text.replace(/,/g,"").match(/\$?([\d]+(?:\.\d+)?)\s*(k|m|million|thousand)?/i);
+  if (!match) return null;
+  var val = parseFloat(match[1]);
+  if (match[2]) {
+    if (/^(m|million)$/i.test(match[2])) val *= 1000000;
+    else if (/^(k|thousand)$/i.test(match[2])) val *= 1000;
+  }
+  return val > 10000 ? val : val < 2000 ? val * 1000 : val;
+}
+
+function process(txt) {
+  var t = txt.toLowerCase();
+
+  // Booking flow
+  if (stage === "book_type")  { handleBookType(txt); return; }
+  if (stage === "book_name")  { handleBookName(txt); return; }
+  if (stage === "book_phone") { handleBookPhone(txt); return; }
+  if (stage === "book_time")  { handleBookTime(txt); return; }
+  if (stage === "book_done")  { handleBookDone(txt); return; }
+
+  // Borrowing capacity flow
+  if (stage === "bc_income")    { handleBCIncome(txt); return; }
+  if (stage === "bc_debts")     { handleBCDebts(txt); return; }
+  if (stage === "bc_deposit")   { handleBCDeposit(txt); return; }
+  if (stage === "bc_result")    { handleBCResult(txt); return; }
+
+  // Button shortcuts
+  if (t === "first home buyer") { lastLoan = "firsthome"; showLoan("firsthome"); return; }
+  if (t === "refinancing") { lastLoan = "refinance"; showLoan("refinance"); return; }
+  if (t === "investment loan") { lastLoan = "invest"; showLoan("invest"); return; }
+  if (t === "check my borrowing power") { startBC(); return; }
+  if (t === "current rates") { showRates(); return; }
+  if (t === "book a free consultation") { startBooking(); return; }
+  if (t === "back to menu" || t === "main menu") { stage = "idle"; nova("Of course. What else can I help you with?", mainMenu, 400); return; }
+
+  // Context follow-ups on last loan type
+  if (lastLoan) {
+    if (/what.*grant|grant|scheme|stamp duty|FHOG|concession/.test(t) && lastLoan === "firsthome") { showGrants(); return; }
+    if (/deposit|how much.*save|minimum deposit|5%|10%|20%/.test(t)) {
+      nova(KB.loans[lastLoan] ? KB.loans[lastLoan].deposit || KB.general.lmi : KB.general.lmi, ["Book a Free Consultation","Back to Menu"]);
+      return;
+    }
+    if (/rate|interest|how much.*cost|repayment/.test(t)) { showRates(); return; }
+    if (/tell me more|more detail|explain|how does it work|elaborate/.test(t)) { showLoan(lastLoan, true); return; }
+  }
+
+  // Number detection — borrowing capacity estimate
+  var amount = extractAmount(txt);
+  if (amount && /earn|income|salary|make|paid|gross/.test(t)) {
+    var low = Math.round(amount * 5);
+    var high = Math.round(amount * 6.5);
+    nova(
+      "Based on an income of approximately $" + Math.round(amount).toLocaleString() + " per year, a rough borrowing estimate would be between <strong>$" + low.toLocaleString() + " and $" + high.toLocaleString() + "</strong>.<br><br>This is a very rough guide only. Your actual borrowing capacity depends on your living expenses, existing debts, deposit size, credit score, and the lender's assessment method. Would you like a more accurate estimate?",
+      ["Get Accurate Estimate", "Check Current Rates", "Book a Free Consultation", "Back to Menu"]
+    );
+    return;
+  }
+
+  // General follow-ups
+  if (!detectIntent(t) && /^(yes|yeah|sure|please|okay|ok|go ahead|tell me|more|what about|and)\b/.test(t)) {
+    if (lastIntent === "firsthome") { showGrants(); return; }
+    if (lastIntent) { respondByIntent(lastIntent, txt); return; }
+    nova("Of course! What would you like to know more about?", mainMenu, 500);
+    return;
+  }
+
+  var intent = detectIntent(txt);
+  if (intent) { lastIntent = intent; respondByIntent(intent, txt); }
+  else {
+    nova("I can help with loan types, interest rates, borrowing capacity, grants, the application process, or booking a free consultation. What would you like to know?", mainMenu, 700);
+  }
+}
+
+function respondByIntent(intent, txt) {
+  switch(intent) {
+    case "greeting":
+      nova("Hello! Welcome to Pinnacle Home Loans. I am Nova, your mortgage assistant. How can I help you today?", mainMenu, 500);
+      break;
+    case "thanks":
+      nova("My pleasure! Is there anything else I can help you with?", ["Back to Menu"], 500);
+      break;
+    case "firsthome":
+      lastLoan = "firsthome"; showLoan("firsthome");
+      break;
+    case "refinance":
+      lastLoan = "refinance"; showLoan("refinance");
+      break;
+    case "invest":
+      lastLoan = "invest"; showLoan("invest");
+      break;
+    case "construct":
+      lastLoan = "construct"; showLoan("construct");
+      break;
+    case "selfemployed":
+      lastLoan = "selfemployed"; showLoan("selfemployed");
+      break;
+    case "debt":
+      lastLoan = "debt"; showLoan("debt");
+      break;
+    case "rates":
+      showRates();
+      break;
+    case "grants":
+      showGrants();
+      break;
+    case "borrowing":
+      startBC();
+      break;
+    case "deposit":
+    case "lmi":
+      nova(
+        "<strong>Deposit and LMI at a Glance</strong><br><br>" + KB.general.lmi + "<br><br>" +
+        "For first home buyers, the First Home Guarantee allows purchasing with only 5% deposit and no LMI. Would you like to know more about first home buyer options?",
+        ["First Home Buyer Options","First Home Grants","Book a Free Consultation","Back to Menu"]
+      );
+      break;
+    case "offset":
+      nova("<strong>Offset Accounts and Redraw</strong><br><br>" + KB.general.offset + "<br><br>Most variable rate loans offered through Pinnacle include free offset accounts.", ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "preapproval":
+      nova("<strong>Pre-Approval at Pinnacle</strong><br><br>" + KB.general.preapproval + "<br><br>Pinnacle can arrange pre-approval in 48 to 72 hours in most cases. Would you like to book a free consultation to get started?",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "process":
+      nova("<strong>The Home Loan Process</strong><br><br>" + KB.general.process + "<br><br>Your Pinnacle broker manages the entire process from start to finish. Would you like to get started?",
+        ["Book a Free Consultation","What Documents Do I Need?","Back to Menu"]);
+      break;
+    case "documents":
+      nova("<strong>Documents You Will Need</strong><br><br>" + KB.general.documents + "<br><br>Your broker will provide a personalised checklist when you book your consultation.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "creditScore":
+      nova("<strong>Credit Scores and Home Loans</strong><br><br>" + KB.borrowing.creditScore + "<br><br>If you have credit concerns, speak with a broker before applying — we can advise on the best approach for your situation.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "fees":
+      nova("<strong>Home Loan Fees</strong><br><br>" + KB.general.fees + "<br><br>Many lenders on our panel waive application and annual fees for eligible borrowers. Your broker will identify fee-free options.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "consult":
+      startBooking();
+      break;
+    case "lenders":
+      nova("<strong>Our Lender Panel</strong><br><br>We compare over 60 lenders including all four major banks (CBA, Westpac, ANZ, NAB), second-tier banks (Macquarie, ING, Suncorp, Bendigo), credit unions (Teachers Mutual, UniBank), and specialist non-bank lenders (Pepper Money, Liberty, La Trobe, Resimac). Non-bank lenders are particularly competitive for self-employed and investor loans.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "location":
+      nova("<strong>Pinnacle Home Loans</strong><br><br>Our office is at Level 8, 100 Collins Street, Melbourne CBD. We also meet clients via video call and have brokers available for home visits in the Melbourne metropolitan area. Interstate clients are welcome — we service clients across Australia.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    case "hours":
+      nova("<strong>Contact and Hours</strong><br><br>Phone: 1300 123 456<br>Email: hello@pinnaclehomeloans.com.au<br>Hours: Monday to Friday 8am to 7pm, Saturday 9am to 2pm<br><br>After-hours consultations by appointment. Evening video calls available for working professionals.",
+        ["Book a Free Consultation","Back to Menu"]);
+      break;
+    default:
+      nova("I can help with loan types, interest rates, borrowing capacity, grants, the application process, or booking a consultation. What would you like to know?", mainMenu, 700);
+  }
+}
+
+function showLoan(key, detailed) {
+  var loan = KB.loans[key];
+  if (!loan) { nova("I can help with a range of loan types. Which are you interested in?", ["First Home Buyer","Refinancing","Investment Loan","Construction Loan","Self-Employed Loan","Debt Consolidation"]); return; }
+  var content = detailed ? (loan.detail || loan.desc) : loan.desc;
+  nova("<strong>" + loan.name + "</strong><br><br>" + content, ["Tell Me More in Detail","What Are the Rates?","Book a Free Consultation","Back to Menu"]);
+}
+
+function showRates() {
+  nova(
+    "<strong>Current Interest Rates (June 2026)</strong><br><br>" +
+    "&#x2022; Variable owner-occupier: <strong>from 5.89% p.a.</strong><br>" +
+    "&#x2022; 2-year fixed owner-occupier: <strong>from 5.79% p.a.</strong><br>" +
+    "&#x2022; Variable investment: <strong>from 6.19% p.a.</strong><br>" +
+    "&#x2022; Fixed investment (2-year): <strong>from 6.09% p.a.</strong><br><br>" +
+    KB.rates.current + "<br><br>Would you like to understand the difference between variable, fixed, and split loans?",
+    ["Variable vs Fixed","Split Loans","Calculate My Repayments","Book a Free Consultation","Back to Menu"]
+  );
+}
+
+function showGrants() {
+  nova(
+    "<strong>First Home Buyer Grants and Schemes</strong><br><br>" +
+    "<strong>First Home Guarantee:</strong><br>" + KB.grants.guarantee + "<br><br>" +
+    "<strong>First Home Owner Grant (FHOG):</strong><br>" + KB.grants.fhog + "<br><br>" +
+    "<strong>Stamp Duty:</strong><br>" + KB.grants.stampduty + "<br><br>" +
+    "The combination of these schemes can save first home buyers $20,000 to $50,000 or more depending on state and property type.",
+    ["Get My Borrowing Power","Book a Free Consultation","Back to Menu"]
+  );
+}
+
+/* BORROWING CAPACITY FLOW */
+function startBC() {
+  stage = "bc_income";
+  bookingData = {};
+  nova("I can give you a rough borrowing capacity estimate. To do this accurately I need three quick things. First: what is your approximate gross annual income (before tax)? If you have a partner buying with you, include their income too.");
+}
+
+function handleBCIncome(txt) {
+  var amount = extractAmount(txt);
+  if (!amount || amount < 10000) {
+    nova("I did not quite catch that. Could you tell me your approximate annual income before tax? For example, $80,000 or $120,000.", null, 600);
+    return;
+  }
+  bookingData.income = amount;
+  stage = "bc_debts";
+  nova("Thank you. And approximately how much do you pay per month on existing debts such as car loans, personal loans, credit cards, or other property mortgages? If you have none, just type zero.", null, 700);
+}
+
+function handleBCDebts(txt) {
+  var match = txt.replace(/,/g,"").match(/[\d]+/);
+  bookingData.debts = match ? parseInt(match[0]) : 0;
+  stage = "bc_deposit";
+  nova("And what is your approximate deposit or available equity?");
+}
+
+function handleBCDeposit(txt) {
+  var amount = extractAmount(txt);
+  bookingData.deposit = amount || 50000;
+  stage = "bc_result";
+
+  var income = bookingData.income;
+  var debts = bookingData.debts * 12;
+  var availableIncome = income - debts;
+  var multiplier = availableIncome > 100000 ? 6.2 : availableIncome > 60000 ? 5.8 : 5.2;
+  var low  = Math.round(availableIncome * (multiplier - 0.5) / 10000) * 10000;
+  var high = Math.round(availableIncome * multiplier / 10000) * 10000;
+
+  var monthly = calcMonthly(high * 0.85, 6.29, 30);
+
+  nova(
+    "<strong>Your Estimated Borrowing Capacity</strong><br><br>" +
+    "Based on the information provided:<br>" +
+    "&#x2022; Annual income: $" + Math.round(income).toLocaleString() + "<br>" +
+    "&#x2022; Existing debt commitments: $" + (bookingData.debts || 0).toLocaleString() + " per month<br>" +
+    "&#x2022; Available deposit: $" + Math.round(bookingData.deposit).toLocaleString() + "<br><br>" +
+    "<strong>Estimated borrowing range: $" + low.toLocaleString() + " to $" + high.toLocaleString() + "</strong><br><br>" +
+    "Combined with your deposit, you may be looking at a property value of up to approximately <strong>$" + Math.round(high + bookingData.deposit).toLocaleString() + "</strong>.<br><br>" +
+    "Estimated monthly repayment (P&amp;I, 30 years, 6.29%): <strong>$" + monthly.toLocaleString() + "</strong><br><br>" +
+    "<em>This is a general estimate only. A broker assessment will give you a precise figure based on lender-specific assessment methods.</em>",
+    ["Book a Free Consultation","First Home Grants","Current Rates","Back to Menu"]
+  );
+}
+
+function handleBCResult(txt) {
+  var t = txt.toLowerCase();
+  if (t.includes("consult") || t.includes("book") || t.includes("speak")) { stage = "idle"; startBooking(); return; }
+  if (t.includes("grant") || t.includes("first home")) { stage = "idle"; showGrants(); return; }
+  if (t.includes("rate")) { stage = "idle"; showRates(); return; }
+  stage = "idle";
+  nova("Of course. What else would you like to know?", mainMenu, 500);
+}
+
+/* CONSULTATION BOOKING */
+function startBooking() {
+  stage = "book_type";
+  bookingData = {};
+  nova("I would love to connect you with one of our brokers for a free consultation. What are you looking to do?",
+    ["Buy My First Home","Refinance My Loan","Purchase an Investment","Build or Construct","Self-Employed","General Mortgage Review"]);
+}
+
+function handleBookType(txt) {
+  bookingData.type = txt;
+  stage = "book_name";
+  nova("Great. May I take your full name?");
+}
+
+function handleBookName(txt) {
+  bookingData.name = txt;
+  stage = "book_phone";
+  nova("Thank you, " + txt.split(" ")[0] + ". And your best contact number?");
+}
+
+function handleBookPhone(txt) {
+  bookingData.phone = txt;
+  stage = "book_time";
+  nova("When would you prefer the broker to call you?",
+    ["This Morning","This Afternoon","Tomorrow Morning","Tomorrow Afternoon","Saturday","Flexible — Any Time"]);
+}
+
+function handleBookTime(txt) {
+  bookingData.time = txt;
+  stage = "book_done";
+  nova(
+    "Your free consultation has been booked. Here is your summary:<br><br>" +
+    "<strong>Purpose:</strong> " + bookingData.type + "<br>" +
+    "<strong>Name:</strong> " + bookingData.name + "<br>" +
+    "<strong>Contact:</strong> " + bookingData.phone + "<br>" +
+    "<strong>Preferred time:</strong> " + bookingData.time + "<br><br>" +
+    "One of our licensed brokers will call you at the requested time. The consultation is completely free and there is no obligation to proceed. Is there anything else I can help you with while you wait?",
+    ["Learn About Grants","Check Current Rates","What Documents Do I Need?","That is all, thank you"]
+  );
+}
+
+function handleBookDone(txt) {
+  var t = txt.toLowerCase();
+  if (t.includes("grant")) { stage = "idle"; showGrants(); return; }
+  if (t.includes("rate")) { stage = "idle"; showRates(); return; }
+  if (t.includes("document")) { stage = "idle"; respondByIntent("documents", txt); return; }
+  stage = "idle";
+  nova("Wonderful. We look forward to speaking with you. Our brokers will make sure you get the best possible outcome. Have a great day!", mainMenu, 600);
+}
+
+/* Button routing extras */
+document.addEventListener("click", function(e) {
+  if (!e.target.classList.contains("nv-btn")) return;
+  var lbl = e.target.textContent.toLowerCase().trim();
+  if (lbl === "tell me more in detail" && lastLoan) { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); showLoan(lastLoan, true); e.stopImmediatePropagation(); }
+  if (lbl === "what are the rates?" || lbl === "current rates") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); showRates(); e.stopImmediatePropagation(); }
+  if (lbl === "first home grants" || lbl === "first home buyer options") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); showGrants(); e.stopImmediatePropagation(); }
+  if (lbl === "get accurate estimate" || lbl === "get my borrowing power" || lbl === "check my borrowing power") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); startBC(); e.stopImmediatePropagation(); }
+  if (lbl === "calculate my repayments") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); nova("To calculate your repayments, could you tell me the loan amount you are considering, and I will estimate the monthly and weekly repayments at current rates?", null, 600); e.stopImmediatePropagation(); }
+  if (lbl === "variable vs fixed") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); nova("<strong>Variable vs Fixed Rate</strong><br><br><strong>Variable:</strong> " + KB.rates.variable + "<br><br><strong>Fixed:</strong> " + KB.rates.fixed, ["Split Loans","Book a Free Consultation","Back to Menu"]); e.stopImmediatePropagation(); }
+  if (lbl === "split loans") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); nova("<strong>Split Loans</strong><br><br>" + KB.rates.split, ["Book a Free Consultation","Back to Menu"]); e.stopImmediatePropagation(); }
+  if (lbl === "construction loan") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); lastLoan = "construct"; showLoan("construct"); e.stopImmediatePropagation(); }
+  if (lbl === "self-employed loan") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); lastLoan = "selfemployed"; showLoan("selfemployed"); e.stopImmediatePropagation(); }
+  if (lbl === "debt consolidation") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); lastLoan = "debt"; showLoan("debt"); e.stopImmediatePropagation(); }
+  if (lbl === "what documents do i need?") { msgs.querySelectorAll(".nv-btns").forEach(function(b){b.remove();}); addBub(e.target.textContent,"user"); nova("<strong>Documents Needed</strong><br><br>" + KB.general.documents, ["Book a Free Consultation","Back to Menu"]); e.stopImmediatePropagation(); }
+});
+
+/* Scroll reveal */
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(function(el){ observer.observe(el); });
+</script>
+</body>
+</html>
